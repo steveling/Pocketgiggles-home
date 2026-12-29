@@ -114,7 +114,7 @@ button { font: inherit; color: inherit; }
 .party-star.is-popped { z-index: 60; animation: pop-off 2.4s cubic-bezier(.3, .6, .4, 1) forwards; }
 
 /* stars only come out at night */
-.stars { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 1s; }
+.stars { position: absolute; inset: 0; pointer-events: none; overflow: hidden; opacity: 0; transition: opacity 1s; }
 .stars i {
   position: absolute;
   width: 4px; height: 4px;
@@ -135,15 +135,16 @@ main {
 }
 
 .pockets {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 40px 32px;
-  justify-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 56px 32px;
 }
 
 .pocket {
   --fabric: #2ec4b6;
   --pk-thread: #ffd166;
+  flex: 0 1 260px;
   position: relative;
   display: block;
   width: 100%;
@@ -164,10 +165,11 @@ main {
 .pocket:focus-visible { outline: none; }
 .pocket:focus-visible .pocket__shape { filter: drop-shadow(0 0 0 #fff) drop-shadow(0 0 8px #fff); }
 
-.pocket--pink   { --fabric: #ff6fae; --pk-thread: #fff3a8; }
-.pocket--purple { --fabric: #8b6cf0; --pk-thread: #b6f7d6; }
-.pocket--zoom   { --fabric: #3a4048; --pk-thread: #ffc93c; }
-.pocket--chess  { --fabric: #7fb069; --pk-thread: #fff5df; }
+.pocket--pink    { --fabric: #ff6fae; --pk-thread: #fff3a8; }
+.pocket--purple  { --fabric: #8b6cf0; --pk-thread: #b6f7d6; }
+.pocket--zoom    { --fabric: #3a4048; --pk-thread: #ffc93c; }
+.pocket--chess   { --fabric: #7fb069; --pk-thread: #fff5df; }
+.pocket--dragons { --fabric: #e85d3f; --pk-thread: #ffd166; }
 
 .pocket__shape {
   position: absolute;
@@ -628,7 +630,7 @@ body.night { --denim: #1d3461; --denim-dark: #142648; --denim-deep: #0a1730; }
   .waistband { padding-top: 48px; }
   .belt-loops span { height: 52px; }
   .speech { right: 0; font-size: 14px; }
-  .pockets { gap: 48px; }
+  .pockets { gap: 56px; }
   .pocket { max-width: 260px; }
 }
 
@@ -654,4 +656,48 @@ body.night { --denim: #1d3461; --denim-dark: #142648; --denim-deep: #0a1730; }
 .pocket--chess:focus-visible .chess-crown { transform: rotate(-8deg); }
 @media (prefers-reduced-motion: reduce) {
   .pocket--chess:hover .chess-peek, .pocket--chess:focus-visible .chess-peek { transform: none; }
+}
+
+/* Dragon Sneak: illustrated Ember soaring behind the rim beside a peeking molten egg */
+.dragon-peek {
+  left: -6%;
+  width: 112%;
+  top: -11.5%;
+  pointer-events: none;
+}
+.dragon-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, .28));
+}
+.pocket--dragons:hover .dragon-peek,
+.pocket--dragons:focus-visible .dragon-peek {
+  transform: translateY(-8%);
+}
+.dragon-egg-peek {
+  left: auto;
+  right: -4%;
+  width: 22%;
+  top: 13.5%;
+  pointer-events: none;
+  transform: rotate(10deg);
+  filter: drop-shadow(0 5px 6px rgba(0, 0, 0, .34));
+}
+.dragon-egg-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.pocket--dragons:hover .dragon-egg-peek,
+.pocket--dragons:focus-visible .dragon-egg-peek {
+  transform: translateY(-8%) rotate(14deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pocket--dragons:hover .dragon-peek,
+  .pocket--dragons:focus-visible .dragon-peek { transform: none; }
+  .pocket--dragons:hover .dragon-egg-peek,
+  .pocket--dragons:focus-visible .dragon-egg-peek { transform: rotate(10deg); }
 }
